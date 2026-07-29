@@ -1183,7 +1183,17 @@ instrumentation:
       #   - name: APACHE_ENV_VAR
       #     value: apache_value
     dotnet:
-      image: ghcr.io/signalfx/splunk-otel-dotnet/splunk-otel-dotnet:v1.15.0
+      # This image tag now points at a multi-OS manifest list covering
+      # linux/amd64, linux/arm64, and windows/amd64 (Windows Server 2022
+      # / ltsc2022). Kubernetes selects the correct variant per node.
+      # For Windows worker nodes (e.g. AKS Windows node pools) the
+      # operator auto-detects the pod OS when nodeSelector
+      # `kubernetes.io/os: windows` is set, or you can force it with the
+      # annotation
+      # `instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "win-x64"`.
+      # Supports both modern .NET (Core) 6+ and .NET Framework 4.6.2+
+      # on Windows. See examples/enable-windows-dotnet-auto-instrumentation.
+      image: ghcr.io/signalfx/splunk-otel-dotnet/splunk-otel-dotnet:v1.16.0
       env:
         - name: OTEL_DOTNET_AUTO_PLUGINS
           value: Splunk.OpenTelemetry.AutoInstrumentation.Plugin,Splunk.OpenTelemetry.AutoInstrumentation

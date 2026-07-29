@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-windows-dotnet-app
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sample-windows-dotnet-app
+  template:
+    metadata:
+      labels:
+        app: sample-windows-dotnet-app
+      annotations:
+        # Enable .NET auto-instrumentation. The operator auto-detects
+        # the Windows runtime because of the nodeSelector below; you can
+        # force it explicitly with
+        # instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "win-x64"
+        instrumentation.opentelemetry.io/inject-dotnet: "true"
+    spec:
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: app
+          image: mcr.microsoft.com/dotnet/samples:aspnetapp-nanoserver-ltsc2022
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: sample-windows-dotnet-app

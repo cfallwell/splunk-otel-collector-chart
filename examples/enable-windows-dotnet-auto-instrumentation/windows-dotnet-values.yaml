@@ -1,0 +1,22 @@
+# Values overlay for enabling .NET auto-instrumentation on AKS Windows
+# worker nodes. Merge with your usual Splunk realm / token / cluster
+# name values.
+
+clusterName: my-aks-cluster
+splunkObservability:
+  realm: us1
+  accessToken: <your-token>
+
+operator:
+  enabled: true
+
+# The dotnet.image below is a multi-OS manifest list — Kubernetes picks
+# the right variant per node OS. No separate Windows image field is
+# needed.
+instrumentation:
+  spec:
+    dotnet:
+      image: ghcr.io/signalfx/splunk-otel-dotnet/splunk-otel-dotnet:v1.16.0
+      env:
+        - name: OTEL_DOTNET_AUTO_PLUGINS
+          value: Splunk.OpenTelemetry.AutoInstrumentation.Plugin,Splunk.OpenTelemetry.AutoInstrumentation

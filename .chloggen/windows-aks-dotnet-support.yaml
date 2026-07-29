@@ -1,0 +1,14 @@
+change_type: new_component
+component: operator
+note: "Add Windows worker-node support for .NET auto-instrumentation on AKS"
+issues: []
+subtext: |
+  The bundled `Instrumentation` CR now references a multi-OS
+  `splunk-otel-dotnet` image tag that resolves to `linux/amd64`,
+  `linux/arm64`, or `windows/amd64` per node. Windows Server 2022
+  (ltsc2022) worker nodes running .NET (Core) 6+ or .NET Framework
+  4.6.2+ workloads are auto-instrumented via the same
+  `instrumentation.opentelemetry.io/inject-dotnet: "true"` annotation
+  used on Linux; the operator detects the Windows target from the
+  pod's `nodeSelector: kubernetes.io/os=windows`. See
+  `examples/enable-windows-dotnet-auto-instrumentation` for a walkthrough.
